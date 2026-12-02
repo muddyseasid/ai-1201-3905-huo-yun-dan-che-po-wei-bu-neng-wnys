@@ -28,6 +28,13 @@ def configure(rule):
                       integer(source.get('manual_confirmation', 0), 'manual confirmation', 0, 6))
 
 
+def canonical_member_key(hit):
+    # A role-unrestricted (public) slot is the stable face of an entity group;
+    # role-restricted internal copies only corroborate it. Within the same
+    # visibility class the established score/revision/key order decides.
+    return (0 if not hit.row.get('roles') else 1, -hit.score, -hit.row['revision'], hit.key)
+
+
 def distinct(pool, field, maximum):
     grouped = defaultdict(list)
     for hit in canonical_order(pool)[:maximum]:
@@ -36,8 +43,11 @@ def distinct(pool, field, maximum):
         grouped[identity].append(hit)
     leaders = []
     for members in grouped.values():
-        prime = members[0]
-        agreement = fsum(hit.score for hit in members[1:3])
+        prime = min(members, key=canonical_member_key)
+        ordered = sorted(members, key=lambda hit: (-hit.score, -hit.row['revision'], hit.key))
+        # Support comes from the other copies (at most two), never the prime.
+        others = [hit for hit in ordered if hit is not prime][:2]
+        agreement = fsum(hit.score for hit in others)
         # Multiple copies can raise support slightly without letting duplicates dominate.
         score = prime.score + min(.05*prime.score, .025*agreement)
         leaders.append((score, prime, len(members)))

@@ -13,6 +13,7 @@
 - 兼容百分比与带置信度的新格式，使用过去的核验数据保守兜底。在线得分是候选相关性与信号权重之积。`signals.origins` 声明各信号来源及退化原因计数。
 - 按电池接口、功率曲线和进场等待核算补能驻留时长。通过的条目在 `operator_check` 证据中附带该场景的计算结果。
 - 对候选实体去重并保留弱支持，低置信拒答、低分差转人工。候选分数必须有限，`selection_metrics` 来自当前可见集合及最终展示条目。
+- 公开位与角色受限的内部位按 `attributes.entity`（或 `identity_field`）归为同一实体的副本：无权请求在召回前排除内部位，任何响应、证据与汇总都不得出现内部副本。带电量（`connector` 与 `watt_hours`  facets）申请中，公开主位缺兼容口而同实体内部副本持有**已证实桩口**（操作核验证人且无 `verified:false` 类未证实标记，或带 `verified`/`verified_at`/`verification`/`verified_connectors` 等证实记录）时，由该桩口裁决公开主位的履约：渲染主位始终是公开键，内部桩口的驻留/功率证人随 `operator_check` 与 `primary_corroboration` 证据附到公开主位，内部副本计入 `supporting_entries`，裁决明细见 `primary_adjudication`。未证实桩口不得替换主位。内部副本在新激活代际被停办（撤回或移出）后，同一复核按当代证据重新求值并改判，公开主位仍在登记中；无权路径的得分、分差与过滤计数与无内部副本时完全一致。
 
 ## 返回状态
 

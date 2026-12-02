@@ -1,0 +1,17 @@
+{
+  "query": "换电快充",
+  "actor": "evening-desk",
+  "at": 12000,
+  "limit": 4,
+  "request_id": "internal-port-review",
+  "roles": [
+    "internal"
+  ],
+  "facets": {
+    "class": "补能",
+    "connector": "dock-c",
+    "watt_hours": "880",
+    "pack_size": "1500",
+    "current_wh": "500"
+  }
+}

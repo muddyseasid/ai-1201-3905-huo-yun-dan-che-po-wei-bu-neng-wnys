@@ -26,5 +26,6 @@
 | TRAP-43 | 空查询无候选也有确定结果 | `src/cargowatt/dock_facets/service.py` | `tests/test_dock_facets.py::TestRetrieval::test_empty_request_distinct_from_dirty_row` |
 | TRAP-53 | 加入其他候选不改变已存在候选的信号 | `src/cargowatt/capacity_guide/service.py` | `tests/test_capacity_guide.py::TestSignal::test_candidate_invariance_in_mixed_batch` `tests/test_dock_facets.py::TestRetrieval::test_facet_mask_isolates_scores` |
 | TRAP-54 | 修改字典后下游不复用上一份索引 | `src/cargowatt/dock_facets/service.py` | `tests/test_dock_facets.py::TestRetrieval::test_upstream_dictionary_replacement` |
+| STORY-INTERNAL-PRIMARY | 内部兼容口副本被抬成随权限变化的主位；压回公开位又丢掉已证实兼容口；停办内部副本后复核须改判且无权请求不得外泄 | `src/cargowatt/dock_choice/corroboration.py` `src/cargowatt/dock_choice/confidence_band.py` `src/cargowatt/flow.py` | `tests/test_internal_primary.py` |
 
 发布安装同一个版本的索引、信号、限制与排序策略。服务以一次读取获得内容和实时限制，每张回执记录使用的版本与激活代际。

@@ -1,0 +1,115 @@
+{
+  "expected_epoch": 0,
+  "operator": "duty-desk",
+  "records": [
+    {
+      "key": "bay-main",
+      "revision": 1,
+      "title": "货运快充公开主泊位",
+      "body": "货运快充公开主泊位。对外展示的稳定主位，自身电气口仅登记 dock-a，带电量申请所需的 dock-c 参数由已证实的内部兼容口佐证。",
+      "region": "central",
+      "group": "garage",
+      "roles": [],
+      "tags": [
+        "货运快充",
+        "补能"
+      ],
+      "facets": {
+        "route": "board/near",
+        "class": "补能"
+      },
+      "starts": 11000,
+      "ends": 16000,
+      "attributes": {
+        "forecast": {
+          "schema": 2,
+          "observed_at": 11990,
+          "available": 0.62,
+          "confidence": 0.86
+        },
+        "capacity": 2,
+        "busy": [
+          [
+            11000,
+            11700
+          ]
+        ],
+        "entity": "counter-1",
+        "electrical": [
+          {
+            "modes": [
+              "dock-a"
+            ],
+            "watts": 3200,
+            "marshal_wait": 4
+          }
+        ]
+      }
+    },
+    {
+      "key": "bay-inner",
+      "revision": 1,
+      "title": "货运快充内部兼容电柜",
+      "body": "货运快充内部兼容电柜。与公开主位同属 counter-1 实体的内部副本，登记已证实的 dock-c 兼容桩口，仅供内部调度佐证，不对无权请求外露。",
+      "region": "central",
+      "group": "garage",
+      "roles": [
+        "internal"
+      ],
+      "tags": [
+        "货运快充",
+        "补能"
+      ],
+      "facets": {
+        "route": "board/near",
+        "class": "补能"
+      },
+      "starts": 11060,
+      "ends": 16200,
+      "attributes": {
+        "forecast": {
+          "schema": 2,
+          "observed_at": 11980,
+          "available": 0.71,
+          "confidence": 0.9
+        },
+        "capacity": 3,
+        "busy": [
+          [
+            11000,
+            11700
+          ]
+        ],
+        "entity": "counter-1",
+        "electrical": [
+          {
+            "modes": [
+              "dock-c"
+            ],
+            "watts": 4800,
+            "marshal_wait": 2,
+            "verified_at": 11900,
+            "verification": {
+              "observed_at": 11900,
+              "by": "plug-inspection"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "policy": {
+    "aliases": {
+      "换电快充": "货运快充"
+    },
+    "selection": {},
+    "guard": {
+      "duration": 300,
+      "required_facets": [
+        "class"
+      ]
+    },
+    "signal": {},
+    "operation": {}
+  }
+}

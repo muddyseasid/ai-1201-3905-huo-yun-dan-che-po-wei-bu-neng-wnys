@@ -7,6 +7,7 @@ from .dock_facets.service import compile_index, inspect_query
 from .capacity_guide.service import distribution, epoch_horizon, validate as signal_policy
 from .plug_availability.service import available, eligible_revision, validate as guard_policy
 from .dock_choice.service import choose_with_metrics, validate as selection_policy
+from .dock_choice.corroboration import reconcile_primaries
 from .energy_reservations.service import assess, validate as operation_policy
 from .charge_receipts.contracts import RunKey, rolling_funnel
 from .charge_receipts.service import Receipts
@@ -46,11 +47,15 @@ class Desk:
         observations = self.receipts.observations(snapshot.epoch, window['first_observation'], window['before'])
         cohort, scored, provenance = distribution(snapshot, request, recalled, observations)
         checked, declined = assess(snapshot, request, scored, cohort)
+        # Verified internal copies may corroborate the stable public primary
+        # without replacing its key. No-op for public-only (unauthorized) views.
+        pool, adjudications = reconcile_primaries(snapshot, request, scored, checked, cohort)
         for reason, count in declined.items():
             denied[reason] = denied.get(reason, 0)+count
-        result = choose_with_metrics(snapshot, request, cohort, checked)
+        result = choose_with_metrics(snapshot, request, cohort, pool)
         result.update(filtered=denied, signals=asdict(provenance), recalled=len(recalled), search=channels, route=cohort.lane,
                       route_reason=cohort.reason, experiment=cohort.experiment, bucket=cohort.bucket,
+                      primary_adjudication=adjudications,
                       digest=snapshot.digest, at=request.at)
         result['observation_window'] = window
         return self.receipts.save(key, cohort.lane, result)

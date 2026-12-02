@@ -1,0 +1,10 @@
+{
+  "expected_epoch": 1,
+  "operator": "duty-desk",
+  "remove": [
+    {
+      "key": "bay-inner",
+      "revision": 2
+    }
+  ]
+}
